@@ -125,7 +125,10 @@
   // the shelf
 
   var all = (window.WALLPAPERS || []).filter(function (w) { return !w.hidden; });
-  var price = function (w) { return w.price ? "$" + (w.price % 1 ? w.price.toFixed(2) : w.price) : "Free"; };
+  var money = function (n) { return "$" + (n % 1 ? n.toFixed(2) : n); };
+  var price = function (w) { return w.price ? money(w.price) : "Free"; };
+  // on sale: a lower price now, its usual price (`was`) shown struck through
+  var onSale = function (w) { return w.price > 0 && w.was > w.price; };
 
   // each piece comes in the one shape it is drawn in, read from its size: "3840 x 2160"
   var dims = function (w) { var m = /(\d+)\s*[x×]\s*(\d+)/.exec(w.size || "") || [0, 16, 9]; return [+m[1], +m[2]]; };
@@ -135,7 +138,15 @@
   function priceTag(w, cls, el) {
     var tag = make(el || "span", cls);
     if (is4k(w)) tag.appendChild(make("i", "q", "4K"));
-    tag.appendChild(document.createTextNode(price(w)));
+    if (!onSale(w)) {
+      tag.appendChild(document.createTextNode(price(w)));
+      return tag;
+    }
+    tag.appendChild(make("span", "now", price(w)));
+    var was = make("s", "was");
+    was.appendChild(make("span", "hide", "usually "));
+    was.appendChild(document.createTextNode(money(w.was)));
+    tag.appendChild(was);
     return tag;
   }
   var ratio = function (w) { var d = dims(w); return d[0] / d[1]; };
@@ -210,6 +221,7 @@
       list = all.filter(shows[key][1]);
     }
     $(".empty").hidden = list.length > 0;
+    $(".shelf .sale").hidden = !list.some(onSale);
     root.classList.toggle("empty-shelf", !list.length && key === null);
     grid.hidden = !list.length;
     list.forEach(function (w) { grid.appendChild(card(w)); });
@@ -279,6 +291,10 @@
     document.title = w.name + ", dwcminh.ascii";
     $(".about h1").textContent = w.name;
     $(".about .price").replaceWith(priceTag(w, "price", "p"));
+    if (onSale(w)) {
+      $(".about .sale").textContent = "Launch price for the first 100 orders, then " + money(w.was);
+      $(".about .sale").hidden = false;
+    }
     $(".about .note").textContent = w.note || "";
     $(".about .note").hidden = !w.note;
 
