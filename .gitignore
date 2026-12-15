@@ -1,0 +1,15 @@
+# old tall previews, no longer shown
+wallpapers/lakeside.mp4
+wallpapers/lakeside.webp
+wallpapers/seaside.mp4
+wallpapers/seaside.webp
+wallpapers/christmas-eve.mp4
+wallpapers/christmas-eve.webp
+
+# pieces not on the site yet
+wallpapers/waterfall.*
+wallpapers/solitude.*
+
+desktop.ini
+Thumbs.db
+.dropbox

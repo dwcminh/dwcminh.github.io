@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fhYuvclpAYnyNxutFHv6rdShArD9Q4vSrs4XA3WXIXI='; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallpaper, dwcminh.ascii</title>
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try { document.documentElement.dataset.page = localStorage.getItem("page") || "light"; } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="mark"><a href="index.html">dwcminh.ascii</a></div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html?show=wide" data-nav="wide">Wide</a></li>
+        <li><a href="index.html?show=free" data-nav="free">Free</a></li>
+        <li><button class="disc" type="button" data-dark aria-pressed="false" aria-label="Dark page"><i></i></button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="piece wrap" hidden>
+      <div class="stage">
+        <div class="frame"></div>
+      </div>
+      <div class="about">
+        <h1></h1>
+        <p class="price"></p>
+        <p class="note"></p>
+        <a class="btn" rel="noopener"></a>
+        <p class="small mail" hidden>After you pay, I'll send the file to the email on your PayPal account, usually within a few hours.</p>
+        <a class="tip" rel="noopener" target="_blank" hidden>Leave a tip</a>
+        <a class="free" rel="noopener">Free 1080p version on Wallpaper Engine</a>
+        <p class="small">For personal use on your own devices. Anything else needs <a href="licence.html">a&nbsp;licence</a>, email <a href="mailto:dwcminh.ascii@gmail.com">dwcminh.ascii@gmail.com</a>.</p>
+        <table class="sizes"><tbody></tbody></table>
+      </div>
+    </div>
+
+    <div class="missing wrap" hidden>
+      <h1>That wallpaper isn't here</h1>
+      <a class="btn" href="index.html#wallpapers">See wallpapers</a>
+    </div>
+
+    <section class="more wrap" hidden>
+      <h2>More wallpapers</h2>
+      <ul class="grid"></ul>
+    </section>
+
+    <dialog class="ask" aria-labelledby="ask-title">
+      <h2 id="ask-title">Your download has started</h2>
+      <p>This one is free. If you enjoy it, a small tip helps me make more.</p>
+      <div class="choices">
+        <a class="btn" rel="noopener" target="_blank">Leave a tip</a>
+        <form method="dialog"><button class="later">No thanks</button></form>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="foot">
+    <ul>
+      <li><a href="licence.html">Licence</a></li>
+      <li><a href="help.html">Help</a></li>
+      <li><a href="https://ko-fi.com/dwcminhascii" rel="noopener">Support me</a></li>
+      <li><a href="mailto:dwcminh.ascii@gmail.com">Contact</a></li>
+    </ul>
+    <div class="icons">
+      <a href="https://instagram.com/dwcminh.ascii" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></a>
+      <a href="https://ko-fi.com/dwcminhascii" rel="noopener" aria-label="Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 9.5h1.5a2.75 2.75 0 0 1 0 5.5H16"/><path d="M8 3v2M12 3v2"/></svg></a>
+    </div>
+    <small>&copy; 2026 dwcminh.ascii</small>
+  </footer>
+
+  <script src="wallpapers/wallpapers.js"></script>
+  <script src="assets/shop.js"></script>
+</body>
+</html>

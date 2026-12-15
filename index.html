@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fhYuvclpAYnyNxutFHv6rdShArD9Q4vSrs4XA3WXIXI='; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dwcminh.ascii, 4K animated wallpapers</title>
+  <meta name="description" content="4K animated wallpapers by @dwcminh.ascii: ASCII and pixel art for your desktop.">
+  <link rel="canonical" href="https://dwcminh.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dwcminh.github.io/">
+  <meta property="og:title" content="dwcminh.ascii, 4K animated wallpapers">
+  <meta property="og:description" content="4K animated ASCII and pixel art wallpapers for your desktop.">
+  <meta property="og:image" content="https://dwcminh.github.io/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try { document.documentElement.dataset.page = localStorage.getItem("page") || "light"; } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip" href="#wallpapers">Skip to wallpapers</a>
+
+  <header class="top">
+    <h1 class="mark"><a href="index.html">dwcminh.ascii</a></h1>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html?show=wide" data-nav="wide">Wide</a></li>
+        <li><a href="index.html?show=free" data-nav="free">Free</a></li>
+        <li><button class="disc" type="button" data-dark aria-pressed="false" aria-label="Dark page"><i></i></button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="banner">
+      <div class="hero">
+        <div class="scene">
+          <div class="plane far">
+            <picture><source media="(max-width: 700px)" srcset="assets/img/tall-far.webp"><img src="assets/img/wide-far.webp" alt=""></picture>
+            <video data-clip="far" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="plane near">
+            <picture><source media="(max-width: 700px)" srcset="assets/img/tall-near.webp"><img src="assets/img/wide-near.webp" alt="Jellyfish: a jellyfish swimming in dark water, all of it made of text characters"></picture>
+            <video data-clip="near" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="shelf wrap" id="wallpapers" aria-labelledby="shelf-title">
+      <h2 id="shelf-title">4K animated wallpapers</h2>
+      <ul class="grid" id="grid" hidden></ul>
+      <div class="empty">
+        <p>Nothing here yet. The first wallpapers are on their way.</p>
+        <a class="btn" href="https://instagram.com/dwcminh.ascii" rel="noopener">Follow on Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <ul>
+      <li><a href="licence.html">Licence</a></li>
+      <li><a href="help.html">Help</a></li>
+      <li><a href="https://ko-fi.com/dwcminhascii" rel="noopener">Support me</a></li>
+      <li><a href="mailto:dwcminh.ascii@gmail.com">Contact</a></li>
+    </ul>
+    <div class="icons">
+      <a href="https://instagram.com/dwcminh.ascii" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg></a>
+      <a href="https://ko-fi.com/dwcminhascii" rel="noopener" aria-label="Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 9.5h1.5a2.75 2.75 0 0 1 0 5.5H16"/><path d="M8 3v2M12 3v2"/></svg></a>
+    </div>
+    <small>&copy; 2026 dwcminh.ascii</small>
+  </footer>
+
+  <script src="wallpapers/wallpapers.js"></script>
+  <script src="assets/shop.js"></script>
+</body>
+</html>
