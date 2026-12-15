@@ -149,6 +149,11 @@
     tag.appendChild(was);
     return tag;
   }
+  // the banner on every page: its prices come from the first piece on sale, and it goes once nothing is
+  var bar = $(".bar"), sale = all.filter(onSale)[0];
+  if (bar && sale) bar.textContent = "Launch sale: " + price(sale) + " for the first 100 orders, then " + money(sale.was);
+  if (bar && !sale) bar.hidden = true;
+
   var ratio = function (w) { var d = dims(w); return d[0] / d[1]; };
   var shapeName = function (w) {
     var d = dims(w), a = d[0], b = d[1];
@@ -221,7 +226,6 @@
       list = all.filter(shows[key][1]);
     }
     $(".empty").hidden = list.length > 0;
-    $(".shelf .sale").hidden = !list.some(onSale);
     root.classList.toggle("empty-shelf", !list.length && key === null);
     grid.hidden = !list.length;
     list.forEach(function (w) { grid.appendChild(card(w)); });
@@ -291,10 +295,6 @@
     document.title = w.name + ", dwcminh.ascii";
     $(".about h1").textContent = w.name;
     $(".about .price").replaceWith(priceTag(w, "price", "p"));
-    if (onSale(w)) {
-      $(".about .sale").textContent = "Launch price for the first 100 orders, then " + money(w.was);
-      $(".about .sale").hidden = false;
-    }
     $(".about .note").textContent = w.note || "";
     $(".about .note").hidden = !w.note;
 
