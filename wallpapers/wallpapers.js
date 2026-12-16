@@ -23,6 +23,17 @@
 
 window.WALLPAPERS = [
   {
+    id: "solitude",
+    name: "Solitude",
+    price: 1.49,
+    was: 2.99,
+    note: "A snowy path on a winter night, an empty bus shelter and three old lamps between blocks of flats. A black cat sits alone in the lamplight while the snow keeps falling.",
+    image: "wallpapers/solitude-wide.webp",
+    video: "wallpapers/solitude-wide.mp4",
+    size: "3840 x 2160",
+    link: "https://www.paypal.com/ncp/payment/Y9FJC3ZF4AHAL"
+  },
+  {
     id: "waterfall",
     name: "Waterfall",
     price: 1.49,
@@ -109,18 +120,6 @@ window.WALLPAPERS = [
     video: "wallpapers/seaside-wide.mp4",
     size: "3840 x 2160",
     link: "https://www.paypal.com/ncp/payment/HVFG2YXRSTBHA"
-  },
-  {
-    id: "solitude",
-    name: "Solitude",
-    price: 1.49,
-    was: 2.99,
-    note: "A snowy path on a winter night, an empty bus shelter and three old lamps. A black cat sits alone in the lamplight while the snow keeps falling.",
-    image: "wallpapers/solitude-wide.webp",
-    video: "wallpapers/solitude-wide.mp4",
-    size: "3840 x 2160",
-    link: "",
-    hidden: true
   },
   {
     id: "christmas-eve",
