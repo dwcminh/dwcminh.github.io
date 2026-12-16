@@ -26,6 +26,26 @@
     b.addEventListener("click", function () { setPage(root.dataset.page === "dark" ? "light" : "dark", true); });
   });
 
+  // visit counts, by Cloudflare Web Analytics (no cookies, nothing kept about who visits). Opening any page
+  // with ?me stops this browser being counted; ?me=off counts it again
+
+  (function () {
+    var mine = false;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has("me")) {
+        if (q.get("me") === "off") localStorage.removeItem("me"); else localStorage.setItem("me", "1");
+      }
+      mine = localStorage.getItem("me") === "1";
+    } catch (e) {}
+    if (mine) return;
+    var s = document.createElement("script");
+    s.type = "module";
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", '{"token": "4f78a3e59497463e878b412216944529"}');
+    document.head.appendChild(s);
+  })();
+
   // email links: on a computer with no mail app a mailto click does nothing, so the address is copied as well
 
   var told = null, toldTimer = 0;
