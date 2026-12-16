@@ -36,11 +36,23 @@ window.WALLPAPERS = [
     tip: "https://www.paypal.com/ncp/payment/559QWA4WBFSA8"
   },
   {
+    id: "sunset",
+    name: "Sunset",
+    price: 1.49,
+    was: 2.99,
+    tags: ["pixel", "city"],
+    note: "A suspension bridge and the city behind it, seen across the river as the sun goes down between its towers. Cars cross the bridge, its lamps and the city's windows come on, birds fly home, a plane blinks across the sky and a small boat crosses the river.",
+    image: "wallpapers/sunset-wide.webp",
+    video: "wallpapers/sunset-wide-720p.mp4",
+    size: "3840 x 2160",
+    link: "https://www.paypal.com/ncp/payment/EB6H93WHNT6NL"
+  },
+  {
     id: "solitude",
     name: "Solitude",
     price: 1.49,
     was: 2.99,
-    tags: ["pixel", "night", "winter"],
+    tags: ["pixel", "city", "night", "winter"],
     note: "A snowy path on a winter night, an empty bus shelter and three old lamps between blocks of flats. A black cat sits alone in the lamplight while the snow keeps falling.",
     image: "wallpapers/solitude-wide.webp",
     video: "wallpapers/solitude-wide-720p.mp4",
@@ -178,5 +190,5 @@ window.GROUPS = [
   // how it is drawn
   [["ascii", "ASCII"], ["pixel", "Pixel art"]],
   // what it shows
-  [["nature", "Nature"], ["night", "Night"], ["winter", "Winter"], ["rooms", "Cozy rooms"], ["animals", "Animals"], ["fantasy", "Fantasy"]]
+  [["nature", "Nature"], ["city", "City"], ["night", "Night"], ["winter", "Winter"], ["rooms", "Cozy rooms"], ["animals", "Animals"], ["fantasy", "Fantasy"]]
 ];
