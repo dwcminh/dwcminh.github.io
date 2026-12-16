@@ -23,6 +23,17 @@
 
 window.WALLPAPERS = [
   {
+    id: "waterfall",
+    name: "Waterfall",
+    price: 1.49,
+    was: 2.99,
+    note: "A wide waterfall between red cliffs, a bench under one tree by the stream. A winter day and night, then a spring day and night, with snow, blossom and fireflies in turn.",
+    image: "wallpapers/waterfall-wide.webp",
+    video: "wallpapers/waterfall-wide.mp4",
+    size: "3840 x 2160",
+    link: "https://www.paypal.com/ncp/payment/27SSM7UWXRWQY"
+  },
+  {
     id: "malenia",
     name: "Malenia",
     price: 0,
@@ -100,26 +111,14 @@ window.WALLPAPERS = [
     link: "https://www.paypal.com/ncp/payment/HVFG2YXRSTBHA"
   },
   {
-    id: "waterfall",
-    name: "Waterfall",
-    price: 1.49,
-    was: 2.99,
-    note: "A wide waterfall between red cliffs, a bench under one tree by the stream. A winter day and night, then a spring day and night, with snow, blossom and fireflies in turn.",
-    image: "wallpapers/waterfall.webp",
-    video: "wallpapers/waterfall.mp4",
-    size: "2160 x 2592",
-    link: "",
-    hidden: true
-  },
-  {
     id: "solitude",
     name: "Solitude",
     price: 1.49,
     was: 2.99,
     note: "A snowy path on a winter night, an empty bus shelter and three old lamps. A black cat sits alone in the lamplight while the snow keeps falling.",
-    image: "wallpapers/solitude.webp",
-    video: "wallpapers/solitude.mp4",
-    size: "2160 x 2592",
+    image: "wallpapers/solitude-wide.webp",
+    video: "wallpapers/solitude-wide.mp4",
+    size: "3840 x 2160",
     link: "",
     hidden: true
   },
