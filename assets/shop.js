@@ -26,6 +26,14 @@
     b.addEventListener("click", function () { setPage(root.dataset.page === "dark" ? "light" : "dark", true); });
   });
 
+  // no right-click menu and no dragging away on the pictures and clips (Save video as, Open video in new tab)
+
+  ["contextmenu", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (e.target.closest && e.target.closest("video, img")) e.preventDefault();
+    });
+  });
+
   // visit counts, by Cloudflare Web Analytics (no cookies, nothing kept about who visits). Opening any page
   // with ?me stops this browser being counted; ?me=off counts it again
 

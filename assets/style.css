@@ -66,6 +66,7 @@ ul, ol { padding: 0; list-style: none; }
 h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; }
+img, video { -webkit-touch-callout: none; -webkit-user-drag: none; }   /* no Save menu on a long press */
 [hidden] { display: none !important; }
 
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
