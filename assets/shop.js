@@ -219,6 +219,7 @@
     shot.appendChild(view(w, w.name));
     li.style.setProperty("--shape", shape);
     li.dataset.shape = shape;
+    li.dataset.tags = (w.tags || []).join(" ");
     var line = make("div", "line");
     line.appendChild(make("b", "", w.name));
     line.appendChild(priceTag(w, "price"));
@@ -249,7 +250,58 @@
     root.classList.toggle("empty-shelf", !list.length && key === null);
     grid.hidden = !list.length;
     list.forEach(function (w) { grid.appendChild(card(w)); });
+    if (key === null) filters(list);
     arrange();
+  }
+
+  // filters over the shelf, one at a time; the one picked stays in the address (?kind=nature), so a link can open on it
+
+  function filters(list) {
+    var box = $(".kinds"), said = $("#shown");
+    if (!box) return;
+    var has = function (w, k) { return (w.tags || []).indexOf(k) >= 0; };
+    var groups = (window.GROUPS || []).map(function (g) {
+      return g.filter(function (k) { return list.some(function (w) { return has(w, k[0]); }); });
+    }).filter(function (g) { return g.length; });
+    if (!groups.length) return;
+
+    var buttons = [];
+    var add = function (kind, label) {
+      var b = make("button", "", label);
+      b.type = "button";
+      b.dataset.kind = kind;
+      b.addEventListener("click", function () { pick(kind, true); });
+      box.appendChild(b);
+      buttons.push(b);
+    };
+    var pick = function (kind, clicked) {
+      if (!buttons.some(function (b) { return b.dataset.kind === kind; })) kind = "";
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.kind === kind)); });
+      var n = 0;
+      $$("li", grid).forEach(function (li) {
+        var on = !kind || li.dataset.tags.split(" ").indexOf(kind) >= 0;
+        li.hidden = !on;
+        if (on) n++;
+      });
+      arrange();
+      if (!clicked) return;
+      said.textContent = n + (n === 1 ? " wallpaper" : " wallpapers");
+      if (!calm.matches && grid.animate) grid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      try {
+        var q = new URLSearchParams(location.search);
+        if (kind) q.set("kind", kind); else q.delete("kind");
+        var s = q.toString();
+        history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+      } catch (e) {}
+    };
+
+    add("", "All");
+    groups.forEach(function (g) {
+      box.appendChild(make("span", "sep")).setAttribute("aria-hidden", "true");
+      g.forEach(function (k) { add(k[0], k[1]); });
+    });
+    box.hidden = false;
+    pick(query.get("kind") || "", false);
   }
 
   // rows: as many pictures as fit, then the row is stretched to the full width at one height;
@@ -290,7 +342,7 @@
       });
       row = [];
     };
-    var list = $$("li", ul);
+    var list = $$("li", ul).filter(function (li) { return !li.hidden; });     // a filtered-out card takes no room
     list.forEach(function (li, i) {
       row.push(li);
       var next = list[i + 1];
