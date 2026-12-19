@@ -1,5 +1,5 @@
 /*
-  Every wallpaper in the shop: Malenia first (the free one), then newest first. Each piece comes in the one shape it is drawn in.
+  Every wallpaper in the shop: the free ones first (Malenia, Samurai), then newest first. Each piece comes in the one shape it is drawn in.
   Copy this block once per piece:
 
   {
@@ -13,7 +13,7 @@
     video: "wallpapers/jellyfish-720p.mp4",       // a short silent preview clip, for a piece that moves (or leave out)
     size: "3840 x 2160",                          // the full file; its shape (16:9, 5:6...) is worked out from this
     link: "https://www.paypal.com/ncp/payment/XXXX",  // its PayPal payment link (a payhip.com/b/... link opens Payhip's checkout instead); leave "" until it is on sale
-    tip: "https://www.paypal.com/ncp/payment/XXXX",   // a free piece only: a PayPal link for a tip, shown under Download (or leave out)
+    tip: "https://www.paypal.com/ncp/payment/XXXX",   // a free piece only: a PayPal or Ko-fi link for a tip, shown under Download (or leave out)
     free: "https://steamcommunity.com/sharedfiles/filedetails/?id=...",  // the free 1080p one on Wallpaper Engine (or leave out)
     hidden: true                                  // off the site for now (or leave out)
   },
@@ -34,6 +34,18 @@ window.WALLPAPERS = [
     size: "3840 x 2160",
     link: "files/malenia-3840x2160.mp4",
     tip: "https://www.paypal.com/ncp/payment/559QWA4WBFSA8"
+  },
+  {
+    id: "samurai",
+    name: "Samurai",
+    price: 0,
+    tags: ["ascii", "nature", "night", "fantasy"],
+    note: "A ronin in a straw hat stands under a crimson maple in the dark, drawn in letters. The wind streams his cloak and shakes leaves from the tree; twice a squall sweeps the field and turns the grass from red to green and back, a star falls behind him now and then and light runs down his sword.",
+    image: "wallpapers/samurai.webp",
+    video: "wallpapers/samurai-720p.mp4",
+    size: "3840 x 2160",
+    link: "files/samurai-3840x2160.mp4",
+    tip: "https://www.paypal.com/ncp/payment/4CNNCES23P8GU"
   },
   {
     id: "sunset",
